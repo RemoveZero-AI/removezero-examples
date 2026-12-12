@@ -5,7 +5,7 @@ const BASE_URL = (process.env.REMOVEZERO_BASE_URL || "https://removezero.com").r
 const API_KEY = process.env.REMOVEZERO_API_KEY || "";
 
 if (!API_KEY) {
-  console.error("Missing REMOVEZERO_API_KEY. Create one at https://removezero.com/account/api-keys");
+  console.error("Missing REMOVEZERO_API_KEY. Create one at https://removezero.com/account/api-tokens");
   process.exit(1);
 }
 
