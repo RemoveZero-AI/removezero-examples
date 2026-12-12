@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "RemoveZero Background Removal API",
+    "_postman_id": "a7b6d8e0-5c43-4f19-9a0b-7e12d4b0f101",
+    "description": "Official Postman Collection for RemoveZero's drop-in remove.bg v1.0 compatible endpoint (POST /v1.0/removebg) and native structured JSON API (POST /api/v1/remove-background). Create an API key at https://removezero.com/account/api-tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "https://removezero.com",
+      "type": "string"
+    },
+    {
+      "key": "REMOVEZERO_API_KEY",
+      "value": "rz_live_your_api_key_here",
+      "type": "string"
+    },
+    {
+      "key": "REQUEST_ID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Drop-In remove.bg v1.0 (Multipart Binary PNG)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{REMOVEZERO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image_file",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "format",
+              "value": "auto",
+              "type": "text"
+            },
+            {
+              "key": "size",
+              "value": "auto",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/v1.0/removebg",
+          "host": ["{{BASE_URL}}"],
+          "path": ["v1.0", "removebg"]
+        },
+        "description": "Drop-in replacement for POST https://api.remove.bg/v1.0/removebg returning raw binary PNG/JPEG/WebP bytes."
+      }
+    },
+    {
+      "name": "Drop-In remove.bg v1.0 (HTTPS image_url + JSON Output)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{REMOVEZERO_API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_url\": \"https://example.com/product.jpg\",\n  \"format\": \"jpeg\",\n  \"bg_color\": \"#ffffff\",\n  \"size\": \"full\",\n  \"crop\": true\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1.0/removebg",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1.0", "removebg"]
+        },
+        "description": "Drop-in remove.bg v1.0 alias returning JSON { data: { result_b64, ... } }."
+      }
+    },
+    {
+      "name": "Native Remove Background (JSON + Preset)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{REMOVEZERO_API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": {\n    \"image_base64\": \"BASE64_IMAGE_DATA\",\n    \"output\": {\n      \"preset\": \"amazon\",\n      \"defringe\": 0,\n      \"clear_faint_pixels\": false\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/remove-background",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "remove-background"]
+        },
+        "description": "Native RemoveZero JSON API supporting e-commerce/ID presets, POD defringe, 2D EDT sticker outline, and 4x6 300DPI print sheets."
+      }
+    },
+    {
+      "name": "Get Remaining Quota",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{REMOVEZERO_API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/quota",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "quota"]
+        },
+        "description": "Read active plan, monthly remaining allowance, reset timestamp, and rate limits."
+      }
+    },
+    {
+      "name": "Poll Async Request",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{REMOVEZERO_API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/requests/{{REQUEST_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "requests", "{{REQUEST_ID}}"]
+        },
+        "description": "Poll an async job created with Prefer: respond-async on POST /api/v1/remove-background."
+      }
+    }
+  ]
+}
