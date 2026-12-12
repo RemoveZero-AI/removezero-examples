@@ -6,6 +6,32 @@ Official zero-dependency **Node.js** and **Python** examples for the [RemoveZero
 - **OpenAPI 3.1 Spec**: https://removezero.com/openapi.json
 - **MCP Server & CLI**: https://github.com/RemoveZero-AI/removezero-mcp-server
 
+## Drop-in `remove.bg` Migration
+
+Migrating from `remove.bg` requires only swapping the base URL from `https://api.remove.bg/v1.0/removebg` to `https://removezero.com/v1.0/removebg` (alias: `https://removezero.com/api/v1.0/removebg`) while keeping your `X-Api-Key` header and `multipart/form-data` `image_file` upload.
+
+- **Inputs & Content Types**: Supports `multipart/form-data`, `application/json`, and `application/x-www-form-urlencoded` with `image_file`, `image_file_b64`, or public `https://` `image_url` (`<= 10 MiB`, `32-12,000 px`, `<= 40 MP`).
+- **Parameters**: Supports `format` (`auto`, `png`, `jpg`, `jpeg`, `webp`; `zip` is not supported), `bg_color`, `size`, `crop` (`true`/`false`), and optional `Idempotency-Key` (auto-generated when omitted).
+- **Output**: Returns raw PNG/JPEG/WebP binary bytes by default, or JSON `{ data: { result_b64, ... } }` when `Accept: application/json` is sent.
+
+```bash
+export REMOVEZERO_API_KEY="rz_live_your_api_key_here"
+
+# cURL (drop-in multipart/form-data binary PNG)
+curl -sS -X POST "https://removezero.com/v1.0/removebg" \
+  -H "X-Api-Key: ${REMOVEZERO_API_KEY}" \
+  -F "image_file=@input.jpg" \
+  -o output.png
+
+# Node.js 20+ (zero dependencies)
+node remove-bg-drop-in/remove_bg_compat.mjs input.jpg output.png
+
+# Python 3.9+ (stdlib only)
+python3 remove-bg-drop-in/remove_bg_compat.py input.jpg output.png
+```
+
+Full drop-in parameter reference and JSON / `image_url` examples: [remove-bg-drop-in/README.md](./remove-bg-drop-in/README.md).
+
 ## Transport & Authentication Rules
 
 1. **Server-side only**: Browser `Origin` headers are rejected with `403 ORIGIN_DENIED`. Keep `REMOVEZERO_API_KEY` in environment variables on your backend.
