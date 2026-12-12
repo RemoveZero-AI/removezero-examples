@@ -4,7 +4,7 @@ Replace `https://api.remove.bg/v1.0/removebg` with `https://removezero.com/v1.0/
 
 ## What Stays the Same
 
-- **Authentication**: `X-Api-Key: <REMOVEZERO_API_KEY>` (also accepts `Authorization: Bearer <REMOVEZERO_API_KEY>`). Generate keys at https://removezero.com/account/api-keys.
+- **Authentication**: `X-Api-Key: <REMOVEZERO_API_KEY>` (also accepts `Authorization: Bearer <REMOVEZERO_API_KEY>`). Generate keys at https://removezero.com/account/api-tokens.
 - **Content Types**: `multipart/form-data`, `application/json`, and `application/x-www-form-urlencoded`.
 - **Image Sources (provide one)**:
   - `image_file` (multipart file upload)
