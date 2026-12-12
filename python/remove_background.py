@@ -16,7 +16,7 @@ def get_api_key() -> str:
     key = os.environ.get("REMOVEZERO_API_KEY", "").strip()
     if not key:
         print(
-            "Missing REMOVEZERO_API_KEY. Create one at https://removezero.com/account/api-keys",
+            "Missing REMOVEZERO_API_KEY. Create one at https://removezero.com/account/api-tokens",
             file=sys.stderr,
         )
         sys.exit(1)
