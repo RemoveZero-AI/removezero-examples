@@ -3,8 +3,10 @@
 Official zero-dependency **Node.js** and **Python** examples for the [RemoveZero Background Removal API](https://removezero.com/api-docs).
 
 - **API Docs**: https://removezero.com/api-docs
+- **API Keys**: https://removezero.com/account/api-tokens
 - **OpenAPI 3.1 Spec**: https://removezero.com/openapi.json
-- **MCP Server & CLI**: https://github.com/RemoveZero-AI/removezero-mcp-server
+- **Postman Collection**: [postman/removezero-api.postman_collection.json](./postman/removezero-api.postman_collection.json)
+- **MCP Server & CLI (zero-npm)**: `npx -y github:RemoveZero-AI/removezero-mcp-server` ([repo](https://github.com/RemoveZero-AI/removezero-mcp-server))
 
 ## Drop-in `remove.bg` Migration
 
@@ -35,7 +37,7 @@ Full drop-in parameter reference and JSON / `image_url` examples: [remove-bg-dro
 ## Transport & Authentication Rules
 
 1. **Server-side only**: Browser `Origin` headers are rejected with `403 ORIGIN_DENIED`. Keep `REMOVEZERO_API_KEY` in environment variables on your backend.
-2. **Create an API key**: Verify an account at https://removezero.com/account/api-keys (plan options at https://removezero.com/pricing).
+2. **Create an API key**: Verify an account at https://removezero.com/account/api-tokens (plan options at https://removezero.com/pricing).
 3. **Required headers (`POST /api/v1/remove-background`)**:
    - `Authorization: Bearer <REMOVEZERO_API_KEY>`
    - `Content-Type: application/json` (omit `Content-Encoding` or keep `identity`)
